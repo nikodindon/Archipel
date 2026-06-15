@@ -1,0 +1,43 @@
+# =============================================================================
+#  ARCHIPEL — Configuration des nœuds
+#  Remplace les IPs par tes vraies adresses Tailscale
+# =============================================================================
+
+nodes:
+  penseur:
+    name: "Le Penseur"
+    tailscale_ip: "100.x.x.x"       # ← IP Tailscale du Desktop
+    port: 8090
+    llm_port: 8080
+    role: "deep_analysis"
+    model: "Qwen3.6-35B-A3B-UD-IQ4_XS.gguf"
+    gpu: true
+    always_on: false
+    description: "Raisonnement profond, synthèses, débats Arena"
+
+  veilleur:
+    name: "Le Veilleur"
+    tailscale_ip: "100.x.x.x"       # ← IP Tailscale du Nitro
+    port: 8090
+    llm_port: 8080
+    role: "monitoring"
+    model: "Qwen3.6-35B-A3B-UD-IQ1_M.gguf"
+    gpu: true
+    always_on: true
+    description: "Surveillance RSS, ingestion YouTube, scoring articles"
+
+  memorialiste:
+    name: "Le Mémorialiste"
+    tailscale_ip: "100.x.x.x"       # ← IP Tailscale du Vivobook
+    port: 8090
+    llm_port: 8080
+    role: "memory"
+    model: "Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+    gpu: false
+    always_on: true
+    description: "Archivage, indexation, mémoire longue terme"
+
+orchestrator:
+  host: "0.0.0.0"
+  port: 8091
+  node: "penseur"                    # nœud qui héberge l'orchestrateur

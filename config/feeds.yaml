@@ -1,0 +1,42 @@
+# =============================================================================
+#  ARCHIPEL — Sources d'information
+# =============================================================================
+
+rss_feeds:
+  tech:
+    - name: "Hacker News"
+      url: "https://news.ycombinator.com/rss"
+      priority: high
+    - name: "The Verge"
+      url: "https://www.theverge.com/rss/index.xml"
+      priority: medium
+    - name: "Ars Technica"
+      url: "https://feeds.arstechnica.com/arstechnica/index"
+      priority: medium
+
+  ai:
+    - name: "AI News"
+      url: "https://artificialintelligence-news.com/feed/"
+      priority: high
+    - name: "Hugging Face Blog"
+      url: "https://huggingface.co/blog/feed.xml"
+      priority: high
+
+  general:
+    - name: "Le Monde"
+      url: "https://www.lemonde.fr/rss/une.xml"
+      priority: medium
+    - name: "Reuters"
+      url: "https://feeds.reuters.com/reuters/topNews"
+      priority: medium
+
+youtube_channels:
+  # IDs de chaînes YouTube à surveiller
+  - id: "UCXuqSBlHAE6Xw-yeJA0Tunw"   # Linus Tech Tips (exemple)
+    name: "Linus Tech Tips"
+    keywords: ["AI", "GPU", "local LLM"]
+    auto_transcribe: false
+
+polling_interval_minutes: 15
+max_articles_per_cycle: 50
+min_importance_score: 0.3             # Score minimum pour passer au Penseur

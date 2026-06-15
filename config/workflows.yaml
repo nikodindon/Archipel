@@ -1,0 +1,32 @@
+# =============================================================================
+#  ARCHIPEL — Définition des workflows et schedules
+# =============================================================================
+
+workflows:
+  morning_briefing:
+    enabled: true
+    schedule: "0 6 * * *"            # Tous les jours à 06:00
+    nova_atlas: true                  # Diffuser sur Nova-Atlas
+    save_audio: true
+
+  evening_summary:
+    enabled: false
+    schedule: "0 19 * * *"
+    nova_atlas: true
+
+  auto_debate:
+    enabled: true
+    trigger: "high_controversy"       # Déclenché par le Veilleur si score > seuil
+    controversy_threshold: 0.75
+    min_articles_on_topic: 3
+    nova_atlas: true
+
+  memory_cleanup:
+    enabled: true
+    schedule: "0 2 * * 0"            # Dimanche à 02:00
+    compress_older_than_days: 30      # Compresser les entrées > 30 jours (Mnemo)
+
+  health_check:
+    enabled: true
+    interval_seconds: 120
+    alert_after_failures: 3
